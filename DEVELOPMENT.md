@@ -10,6 +10,7 @@ You need Rust, Python 3.12 or newer, Node.js 22 or newer, Git and Make. `make he
 - `make release` makes every file of a release twice, tests the packed source and compares.
 - `make coverage`, `make bench` and `make fuzz` are for the library.
 - `make verify-install` installs into an empty folder and looks at the result.
+- CI runs every check on Ubuntu, and the tests on a Mac too.
 - `make complexity` measures the Rust code. It needs `rust-code-analysis-cli`, and `make licences` needs `reuse`. CI runs both.
 - `make speed` measures the search with ten times as many parts as Beonux has.
 

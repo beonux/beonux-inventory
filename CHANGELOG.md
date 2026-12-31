@@ -12,6 +12,7 @@
 
 ### Added
 
+- Run the tests on a Mac in CI too.
 - Measure the complexity of the JavaScript in `make check`, with the limits of the Python code.
 - A manual, completions for bash, fish and zsh, and a package recipe that CI builds, installs and takes away in a clean Arch Linux.
 - The finished program in a release, for two kinds of processor, linked so that it runs on any Linux.
