@@ -43,8 +43,8 @@ struct Call {
 }
 
 impl Wish {
-    fn read(given: impl Iterator<Item = OsString>) -> Result<Self, String> {
-        let mut given = given.map(text);
+    fn read(given: Vec<String>) -> Result<Self, String> {
+        let mut given = given.into_iter();
         let mut call = Call {
             file: FILE.to_owned(),
             language: language_of_person(),
@@ -52,18 +52,13 @@ impl Wish {
             words: Vec::new(),
         };
         while let Some(word) = given.next() {
-            let word = word?;
             match word.as_str() {
                 "--help" | "-h" => return Ok(Self::Help),
                 "--version" | "-V" => return Ok(Self::Version),
-                "--" => {
-                    for word in given.by_ref() {
-                        call.words.push(word?);
-                    }
-                }
+                "--" => call.words.extend(given.by_ref()),
                 option if option.starts_with("--") => {
                     let missing = || Err(format!("{option}: something is missing behind it"));
-                    call.choose(option, given.next().unwrap_or_else(missing))?;
+                    call.choose(option, given.next().map_or_else(missing, Ok))?;
                 }
                 _ => call.words.push(word),
             }
@@ -83,12 +78,16 @@ impl Call {
     fn choose(&mut self, option: &str, value: Result<String, String>) -> Result<(), String> {
         match option {
             "--file" => self.file = value?,
-            "--language" => self.language = language(&value?)?,
-            "--most" => self.most = value?.parse().map_err(|_| "--most needs a number".to_owned())?,
+            "--language" => self.language = value.and_then(|code| language(&code))?,
+            "--most" => self.most = value.and_then(|digits| number(&digits))?,
             _ => return Err(format!("{option}: there is no such option")),
         }
         Ok(())
     }
+}
+
+fn number(digits: &str) -> Result<usize, String> {
+    digits.parse().map_err(|_| "--most needs a number".to_owned())
 }
 
 /// Only a language that the list has. A person who names another one hears so, instead of getting English.
@@ -164,7 +163,8 @@ fn write(out: &mut impl Write, answer: &str) -> Result<(), String> {
 }
 
 fn main() -> ExitCode {
-    let done = match Wish::read(std::env::args_os().skip(1)) {
+    let words: Result<Vec<_>, _> = std::env::args_os().skip(1).map(text).collect();
+    let done = match words.and_then(Wish::read) {
         Ok(Wish::Help) => write(&mut io::stdout(), HELP),
         Ok(Wish::Version) => write(
             &mut io::stdout(),

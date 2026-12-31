@@ -13,7 +13,7 @@
 ### Added
 
 - Refuse a form for reports that GitHub cannot read. The one for faults was such a form.
-- Scan the Rust code with CodeQL.
+- Scan the Rust code with CodeQL, and stop CI at a crate with a known fault.
 - Run the tests on a Mac in CI too.
 - Measure the complexity of the JavaScript in `make check`, with the limits of the Python code.
 - A manual, completions for bash, fish and zsh, and a package recipe that CI builds, installs and takes away in a clean Arch Linux.

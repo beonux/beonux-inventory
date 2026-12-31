@@ -1,5 +1,6 @@
 {
   ".github/ruff.txt": 1,
   "Cargo.lock": 0,
-  "fuzz/Cargo.lock": 10
+  "fuzz/Cargo.lock": 10,
+  ".github/reuse.txt": 12
 }

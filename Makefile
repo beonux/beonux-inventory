@@ -86,6 +86,12 @@ complexity: ## No Rust function is too hard to read. Needs rust-code-analysis-cl
 release: ## Make every file of a release twice, and compare. It sends nothing
 	@python3 scripts/release.py try
 
+.PHONY: crates
+crates: ## No crate has a known fault. Needs cargo-deny
+	@cargo deny --all-features check
+	@# The fuzzer has a licence of its own, and reaches no program.
+	@cargo deny --manifest-path fuzz/Cargo.toml --all-features --config deny.toml check advisories sources
+
 .PHONY: licences
 licences: ## Every file names its licence. Needs reuse
 	@reuse lint --quiet
