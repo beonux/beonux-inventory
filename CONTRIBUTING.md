@@ -2,7 +2,7 @@
 
 # Contributing to beonux-inventory
 
-1. Branch from the latest `feat/v<next-version>`, never from `main`.
+1. Branch from the latest `feat/v<next-version>`. Where there is none yet, branch from the newest `night/` branch, and never from `main`.
 2. A change to a rule starts in `docs/RULES.md` and `tests/questions.json`. Then the programs follow, all of them in the same change.
 3. Run `make test`, `ruff check .` and `ruff format --check .`.
 4. Add no dependency.

@@ -42,7 +42,7 @@ library: ## The Rust library and its program: style, lint, text and tests
 compare: build ## Ask the website and the library ten thousand random questions
 	@node tests/compare.mjs
 
-test: check search library compare verify-install ## Everything CI runs except ruff
+test: check search library compare verify-install ## The checks, both searches and a trial installation. DEVELOPMENT.md says what CI adds
 	@python3 scripts/coverage.py
 
 answers: ## Print what the search finds, to be read before it goes into tests/questions.json

@@ -4,7 +4,11 @@
 
 You need Rust, Python 3.12 or newer, Node.js 22 or newer, Git and Make. `make help` lists the tasks.
 
-- `make test` runs what CI runs, except the Python style check. For that one, run `ruff check .` and `ruff format --check .`.
+- `make test` runs the checks, both searches, ten thousand comparisons and a trial installation. CI runs more:
+  - the Python style check: `ruff check .` and `ruff format --check .`;
+  - `cargo +1.85.1 test --locked`, with the oldest Rust that we support;
+  - `make coverage bench speed`, `make complexity`, `make licences` and `make crates`;
+  - the package in a clean Arch Linux, built and installed with Docker. `.github/workflows/ci.yml` has the command.
 - `make answers` prints what the search finds for every question. Read it before an answer goes into `tests/questions.json`.
 - `make compare` asks both programs ten thousand random questions, and fails when one answer differs.
 - `make release` makes every file of a release twice, tests the packed source and compares.

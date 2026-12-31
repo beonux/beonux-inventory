@@ -9,5 +9,5 @@ This repository holds the search of everything Beonux is made of. The website, S
 3. **No invented fact.** Versions, licences and addresses come from the build of the system. An empty field stays empty.
 4. **The assistant chooses, it does not write.** It may name parts that the search found, and nothing else.
 5. **No network and no dependency** in the search.
-6. **Work stays on `feat/v0.0.1`** until the owner says otherwise. Versions go up by `0.0.1`.
+6. **Nothing goes to `main`** until the owner says so. Until `feat/v0.0.1` is there, work goes to the newest `night/` branch. Versions go up by `0.0.1`.
 7. **One command checks a change:** `make test`.
