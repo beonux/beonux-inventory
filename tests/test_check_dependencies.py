@@ -52,6 +52,13 @@ class TestDependencies(unittest.TestCase):
         code, said = self.answer(2, "`ruff`")
         self.assertEqual((code, said), (1, "docs/DEPENDENCIES.md does not name tool\n"))
 
+    def test_a_lock_file_of_cargo_counts_what_others_wrote(self) -> None:
+        """Our own library, named with its folder, is not from other people."""
+        lock = '[[package]]\nname = "ours"\n[[package]]\nname = "part"\nsource = "registry+x"\n'
+        (self.root / "Cargo.lock").write_text(lock)
+        (self.root / "Cargo.toml").write_text('[dependencies]\npart = "1"\nours = { path = "." }\n')
+        self.assertEqual(dependencies.packages_in(self.root / "Cargo.lock"), (1, ["part"]))
+
     def test_this_repository_holds_its_agreed_number(self) -> None:
         """The program as the gate calls it."""
         with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as end:

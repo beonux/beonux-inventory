@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "beonux-inventory"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.85"
+description = "Search everything that Beonux is made of"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/beonux/beonux-inventory"
+homepage = "https://beonux.com"
+readme = "README.md"
+keywords = ["beonux", "inventory", "licences", "search", "sbom"]
+categories = ["text-processing", "command-line-utilities"]
+include = ["src/**", "web/words.toml", "LICENSES/*", "README.md", "CHANGELOG.md"]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+[[bench]]
+name = "speed"
+harness = false
+
+[profile.release]
+lto = true
+strip = true

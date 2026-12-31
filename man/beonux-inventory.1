@@ -1,0 +1,49 @@
+.\" SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+.\" SPDX-License-Identifier: MIT OR Apache-2.0
+.TH BEONUX-INVENTORY 1 2026-12-31 "beonux-inventory 0.0.1" "User Commands"
+.SH NAME
+beonux-inventory \- search everything that Beonux is made of
+.SH SYNOPSIS
+.B beonux-inventory
+.RI [ OPTION ]...
+.RI [ WORD ]...
+.SH DESCRIPTION
+The program answers with the programs, libraries, fonts and pictures of this Beonux that fit all words, the best first.
+A mistyped word finds the one that is most like it.
+.PP
+An answer is one line of JSON: the question, how many parts were found, and the first of them with name, kind, version, licence and the address of the original project.
+.PP
+Without a word it answers each line of the standard input with one line, until the input ends.
+So a program can ask many times without reading the list again.
+.PP
+It uses no network and keeps nothing.
+.SH OPTIONS
+.TP
+.BI \-\-file " FILE"
+Read another list than /usr/share/beonux/inventory.json.
+.TP
+.BI \-\-language " CODE"
+Take en or fr, instead of the language of the person.
+.TP
+.BI \-\-most " NUMBER"
+Write at most so many parts, 20 if not given.
+.TP
+.B \-\-version
+Write the version.
+.TP
+.B \-\-help
+Write a short help.
+.SH ENVIRONMENT
+.TP
+.BR LC_ALL ", " LC_MESSAGES ", " LANG
+The first one that is set chooses English or French.
+.SH EXIT STATUS
+0 when every question was answered, also with no part.
+1 when the call was wrong or the list cannot be read.
+.SH EXAMPLES
+.nf
+beonux-inventory wifi
+beonux-inventory \-\-language fr mot de passe
+.fi
+.SH REPORTING BUGS
+https://github.com/beonux/beonux-inventory/issues

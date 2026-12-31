@@ -12,6 +12,7 @@ ourselves stands in docs/DEPENDENCIES.md with its reason.
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,11 @@ PINNED = re.compile(r"^([A-Za-z0-9._-]+)==", re.MULTILINE)
 def packages_in(path: Path) -> tuple[int, list[str]]:
     """How many packages a lock file holds, and those that we ask for ourselves."""
     text = path.read_text(encoding="utf-8")
+    if path.suffix == ".lock":
+        packages = tomllib.loads(text)["package"]
+        asked = tomllib.loads(path.with_name("Cargo.toml").read_text(encoding="utf-8")).get("dependencies", {})
+        names = [name for name, version in asked.items() if "path" not in version]
+        return sum("source" in package for package in packages), names
     if path.suffix != ".json":
         names = PINNED.findall(text)
         return len(names), names

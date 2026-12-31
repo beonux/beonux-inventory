@@ -6,7 +6,7 @@ Nothing on this list reaches a reader, or a computer that runs Beonux. It helps 
 
 ## Packages
 
-The lock files hold 1 package. `dependency-baseline.json` keeps that number and `make check` holds it. It may only get smaller, and a new package needs the owner's yes by name.
+The lock files hold 1 package, which checks our Python. The library has none. `dependency-baseline.json` keeps that number and `make check` holds it. It may only get smaller, and a new package needs the owner's yes by name.
 
 | Package | Where it is fixed | Why it is here |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ The lock files hold 1 package. `dependency-baseline.json` keeps that number and 
 
 | Program | Why it is here |
 | --- | --- |
+| Rust | Builds the library and the program. Only its standard library. |
 | Python | Makes the list for the website and runs the checks. Only its standard library. |
 | Node.js | Runs the search for the website outside a browser, for the tests. Only its standard library. |
 

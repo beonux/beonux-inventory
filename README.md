@@ -55,13 +55,18 @@
 
 ## Install
 
-There is nothing to install yet. The website takes `web/` at a fixed commit. A Rust library for System Settings is in preparation.
+Nothing is released yet. The website takes `web/` at a fixed commit. The library and the program for Beonux are built from the source:
+
+```sh
+make build
+sudo make install
+```
 
 ---
 
 ## Requirements
 
-The search runs in any current browser, or in Node.js 22 or newer. Making the list for the website needs Python 3.12 or newer. Neither needs a package from anyone else.
+The search runs in any current browser, or in Node.js 22 or newer. The library and the program need Rust 1.85 or newer. Making the list for the website needs Python 3.12 or newer. Neither needs a package from anyone else.
 
 ---
 
@@ -70,7 +75,8 @@ The search runs in any current browser, or in Node.js 22 or newer. Making the li
 ```sh
 git clone https://github.com/beonux/beonux-inventory.git
 cd beonux-inventory
-make test
+make build
+target/release/beonux-inventory --file tests/inventory.json wifi
 ```
 
 ---
@@ -179,6 +185,16 @@ const search = beonuxSearch(list.parts, list.same, (field, value) => value);
 const [place] = search('wi-fi')[0];
 console.log(list.parts[place].name); // iwd
 ```
+
+### From another program
+
+Start `beonux-inventory` once without a word. Write one question on each line of its input, and read one line of JSON for each. It ends when the input is closed, so the list is read only once.
+
+```sh
+printf 'wifi\nfonts\n' | beonux-inventory --most 8
+```
+
+The answer holds the question, how many parts were found, and the best of them. The language is that of the person, or the one given with `--language`. The list is `/usr/share/beonux/inventory.json`, or the one given with `--file`. `make install` puts the program, its manual page and the licences in place.
 
 ---
 

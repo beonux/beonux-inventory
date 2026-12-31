@@ -26,6 +26,20 @@ jobs:
       - name: Ask every question; every line of our programs runs in a test
         run: make test speed
 
+  library:
+    name: The library, every line, and its oldest Rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup component add llvm-tools
+      - run: cargo install --locked cargo-llvm-cov --version =0.9.4
+      - run: make coverage bench
+      - run: rustup toolchain install 1.85.1 --profile minimal
+      - run: cargo +1.85.1 test --locked
+
   python:
     name: Python lint (ruff)
     runs-on: ubuntu-24.04
