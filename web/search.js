@@ -65,7 +65,7 @@
         scores.set(at, Math.max(weight * share, scores.get(at) || 0)));
       take(word, 1);
       starting(word, vocabulary).forEach(longer => take(longer, 0.7));
-      (same[word] || []).forEach(other => take(other, 0.5));
+      (Object.hasOwn(same, word) ? same[word] : []).forEach(other => take(other, 0.5));
       if (!scores.size && word.length > 3) take(near(word, vocabulary), 0.4);
       return scores;
     };

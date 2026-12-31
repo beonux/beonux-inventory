@@ -339,6 +339,12 @@
     "package/nss"
    ],
    "why": "The word is known nowhere, so the most similar one is taken: mozilla’s certificates name it in their address."
+  },
+  {
+   "language": "en",
+   "question": "constructor",
+   "answers": [],
+   "why": "Every object of JavaScript has a thing of this name, and it is no word that we wrote."
   }
  ]
 }

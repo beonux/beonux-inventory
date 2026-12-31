@@ -6,5 +6,5 @@
 
 ### Added
 
-- The format of the inventory, the rules of the search, and thirty questions with the answers that every program must give.
+- The format of the inventory, the rules of the search, and questions with the answers that every program must give.
 - The search for the website, with everyday words in English and French.

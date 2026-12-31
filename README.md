@@ -158,7 +158,7 @@ Every word you add must fit. `libheif photo` leaves one part, not two lists.
 
 ### One set of answers
 
-[The rules](docs/RULES.md) are written down, and [thirty questions](tests/questions.json) come with the answers that every program must give.
+[The rules](docs/RULES.md) are written down, and [a list of questions](tests/questions.json) comes with the answers that every program must give.
 
 ### Nothing leaves the computer
 
