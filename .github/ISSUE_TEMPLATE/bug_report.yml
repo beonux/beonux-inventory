@@ -14,6 +14,6 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      description: Name the words you typed, the part you expected, and where you searched: the website or Beonux.
+      description: Name the words you typed, the part you expected, and whether you searched on the website or in Beonux.
     validations:
       required: true

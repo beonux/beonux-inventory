@@ -148,7 +148,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 
 ## Benchmarks
 
-`make speed` asks eight questions of a list with 9,520 parts, ten times what Beonux has. The slowest took 1.6 milliseconds on a MacBook Air with an M1 chip. CI fails above 50 milliseconds.
+`make speed` asks eight questions of a list with 10,220 parts, about ten times what Beonux has. The slowest took 1.6 milliseconds on a MacBook Air with an M1 chip. CI fails above 50 milliseconds.
 
 ---
 

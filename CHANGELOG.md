@@ -12,6 +12,8 @@
 
 ### Added
 
+- Refuse a form for reports that GitHub cannot read. The one for faults was such a form.
+- Scan the Rust code with CodeQL.
 - Run the tests on a Mac in CI too.
 - Measure the complexity of the JavaScript in `make check`, with the limits of the Python code.
 - A manual, completions for bash, fish and zsh, and a package recipe that CI builds, installs and takes away in a clean Arch Linux.
@@ -24,5 +26,7 @@
 
 ### Fixed
 
+- A word or a line with damaged letters no longer stops the program. A line gets its answer, and a word is refused with the reason.
+- `--help` works behind other words, and `--language` refuses a language that the list does not have.
 - A question with “kiwi fish” kept neither word, because the letters “wi fi” in it became one word.
 - Equal answers of the website could change places, because shares such as 0.7 were added with a rest. Both programs count in whole tenths now.

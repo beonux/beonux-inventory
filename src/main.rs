@@ -4,6 +4,7 @@
 
 #![forbid(unsafe_code)]
 
+use std::ffi::OsString;
 use std::io::{self, BufRead, Write};
 use std::process::ExitCode;
 
@@ -27,6 +28,13 @@ Without a word it answers each line of the standard input with one line, until t
 An answer is one line of JSON: the question, how many parts were found, and the first of them.";
 
 /// What the person asked for.
+enum Wish {
+    Help,
+    Version,
+    Answers(Call),
+}
+
+/// How to look, and for what.
 struct Call {
     file: String,
     language: Language,
@@ -34,38 +42,60 @@ struct Call {
     words: Vec<String>,
 }
 
-impl Call {
-    fn read(mut given: impl Iterator<Item = String>) -> Result<Self, String> {
-        let mut call = Self {
+impl Wish {
+    fn read(given: impl Iterator<Item = OsString>) -> Result<Self, String> {
+        let mut given = given.map(text);
+        let mut call = Call {
             file: FILE.to_owned(),
             language: language_of_person(),
             most: 20,
             words: Vec::new(),
         };
         while let Some(word) = given.next() {
-            if word == "--" {
-                call.words.extend(given.by_ref());
-            } else if word.starts_with("--") {
-                let value = given
-                    .next()
-                    .ok_or_else(|| format!("{word}: something is missing behind it"));
-                call.choose(&word, value)?;
-            } else {
-                call.words.push(word);
+            let word = word?;
+            match word.as_str() {
+                "--help" | "-h" => return Ok(Self::Help),
+                "--version" | "-V" => return Ok(Self::Version),
+                "--" => {
+                    for word in given.by_ref() {
+                        call.words.push(word?);
+                    }
+                }
+                option if option.starts_with("--") => {
+                    let missing = || Err(format!("{option}: something is missing behind it"));
+                    call.choose(option, given.next().unwrap_or_else(missing))?;
+                }
+                _ => call.words.push(word),
             }
         }
-        Ok(call)
+        Ok(Self::Answers(call))
     }
+}
 
+/// A word of the call, which may be any bytes.
+fn text(word: OsString) -> Result<String, String> {
+    word.into_string()
+        .map_err(|word| format!("{}: this is not UTF-8 text", word.to_string_lossy()))
+}
+
+impl Call {
     /// Take the value of an option.
     fn choose(&mut self, option: &str, value: Result<String, String>) -> Result<(), String> {
         match option {
             "--file" => self.file = value?,
-            "--language" => self.language = Language::from_locale(&value?),
+            "--language" => self.language = language(&value?)?,
             "--most" => self.most = value?.parse().map_err(|_| "--most needs a number".to_owned())?,
             _ => return Err(format!("{option}: there is no such option")),
         }
         Ok(())
+    }
+}
+
+/// Only a language that the list has. A person who names another one hears so, instead of getting English.
+fn language(code: &str) -> Result<Language, String> {
+    match code.split(['_', '-', '.']).next() {
+        Some("en" | "fr") => Ok(Language::from_locale(code)),
+        _ => Err(format!("--language takes en or fr, not {code}")),
     }
 }
 
@@ -117,11 +147,11 @@ fn run(call: &Call) -> Result<(), String> {
     if !call.words.is_empty() {
         return write(&mut out, &answer(&search, &call.words.join(" "), call.most));
     }
-    for question in io::stdin().lock().lines() {
-        write(
-            &mut out,
-            &answer(&search, &question.map_err(|why| why.to_string())?, call.most),
-        )?;
+    for line in io::stdin().lock().split(b'\n') {
+        let line = line.map_err(|why| why.to_string())?;
+        // Who asks waits for one line. So a line with damaged letters gets its answer too.
+        let question = String::from_utf8_lossy(&line);
+        write(&mut out, &answer(&search, question.trim_end_matches('\r'), call.most))?;
     }
     Ok(())
 }
@@ -134,16 +164,20 @@ fn write(out: &mut impl Write, answer: &str) -> Result<(), String> {
 }
 
 fn main() -> ExitCode {
-    let given: Vec<String> = std::env::args().skip(1).collect();
-    match given.first().map(String::as_str) {
-        Some("--help" | "-h") => println!("{HELP}"),
-        Some("--version" | "-V") => println!("beonux-inventory {}", env!("CARGO_PKG_VERSION")),
-        _ => {
-            if let Err(why) = Call::read(given.into_iter()).and_then(|call| run(&call)) {
-                eprintln!("beonux-inventory: {why}");
-                return ExitCode::FAILURE;
-            }
+    let done = match Wish::read(std::env::args_os().skip(1)) {
+        Ok(Wish::Help) => write(&mut io::stdout(), HELP),
+        Ok(Wish::Version) => write(
+            &mut io::stdout(),
+            concat!("beonux-inventory ", env!("CARGO_PKG_VERSION")),
+        ),
+        Ok(Wish::Answers(call)) => run(&call),
+        Err(why) => Err(why),
+    };
+    match done {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(why) => {
+            eprintln!("beonux-inventory: {why}");
+            ExitCode::FAILURE
         }
     }
-    ExitCode::SUCCESS
 }

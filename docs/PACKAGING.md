@@ -51,7 +51,7 @@ There is no target that removes an installation from `make install`. Use a packa
 
 ## On Arch Linux
 
-[`pkg/arch/PKGBUILD`](../pkg/arch/PKGBUILD) builds the package from the source. CI does that for every push in a clean Arch Linux, installs it, asks the program for its version, and takes the package away again. There is no recipe for another distribution yet.
+[`pkg/arch/PKGBUILD`](../pkg/arch/PKGBUILD) builds the package from the source. CI does that for every push in a clean Arch Linux, installs it, asks the program for its version, and takes the package away again. [Decision 5](adr/0005-one-recipe-and-a-finished-program.md) says why there is no recipe for another distribution.
 
 ## How a release is made
 

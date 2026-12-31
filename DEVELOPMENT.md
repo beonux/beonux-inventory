@@ -21,14 +21,14 @@ You need Rust, Python 3.12 or newer, Node.js 22 or newer, Git and Make. `make he
 | `docs/RULES.md` | What the search does. The programs follow it. |
 | `docs/FORMAT.md` | The two files: what the system build writes, and what the website reads. |
 | `tests/questions.json` | Questions with the answers that every program must give. |
-| `tests/inventory.json` | 72 real parts for those questions. |
+| `tests/inventory.json` | Real parts for those questions. |
 | `src/` | The search in Rust, and the program `beonux-inventory`. `src/letters.rs` is written by `scripts/make_letters.py`. |
 | `fuzz/` | What must hold for any file and any question. `make library` tries the kept ones again. |
 | `web/` | The search in a browser, its words, and the program that makes its list. |
 
 ## What the checks cover
 
-The checks run on Ubuntu alone, because `beonux-inventory` is made for Beonux, which is a Linux system. The search of the websites is JavaScript, and CI runs it with Node.js. No check runs it in Firefox or Safari.
+CI runs everything on Ubuntu, because `beonux-inventory` is made for Beonux, which is a Linux system. It runs the tests on a Mac too. The search of the websites is JavaScript, and CI runs it with Node.js. No check runs it in Firefox or Safari.
 
 `scripts/check_complexity.py` measures the Python code, and `scripts/check_rust_complexity.py` the Rust code. `scripts/check_js.py` holds the JavaScript to the same limits. It reads the language itself, because Node.js brings no program that does. Code that it cannot read is a fault.
 

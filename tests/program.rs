@@ -60,11 +60,12 @@ fn the_language_of_the_person_is_taken() {
 
 #[test]
 fn a_wrong_call_says_why() {
-    let wrong: [(&[&str], &str); 6] = [
+    let wrong: [(&[&str], &str); 7] = [
         (&["--file"], "--file: something is missing"),
         (&["--most", "many"], "--most needs a number"),
         (&["--most"], "--most: something is missing"),
         (&["--language"], "--language: something is missing"),
+        (&["--language", "de"], "--language takes en or fr, not de"),
         (&["--colour"], "no such option"),
         (&["--file", "/no/such/file", "x"], "/no/such/file: "),
     ];
@@ -78,13 +79,49 @@ fn a_wrong_call_says_why() {
         "",
     ));
     assert!(!well && err.contains("damaged at byte 0"), "{err}");
-    let (well, _, err) = said(&call(&["--file", SAMPLE], b"\xff\n", ""));
-    assert!(!well && err.contains("UTF-8"), "{err}");
+}
+
+#[test]
+fn a_damaged_line_does_not_end_the_session() {
+    let (well, out, err) = said(&call(&["--file", SAMPLE], b"\xff\r\nbash\n", ""));
+    let lines: Vec<_> = out.lines().collect();
+    assert!(well && err.is_empty() && lines.len() == 2, "{out}{err}");
+    assert!(lines[0].starts_with("{\"question\":\"\u{fffd}\","), "{out}");
+    assert!(lines[1].contains(r#""id":"package/bash""#), "{out}");
+}
+
+#[test]
+fn a_word_that_is_not_text_is_refused() {
+    use std::os::unix::ffi::OsStrExt;
+    let mut program = Command::new(env!("CARGO_BIN_EXE_beonux-inventory"));
+    let output = program.arg(std::ffi::OsStr::from_bytes(b"caf\xe9")).output().unwrap();
+    let (_, out, err) = said(&output);
+    assert_eq!((output.status.code(), out.as_str()), (Some(1), ""));
+    assert!(err.contains("is not UTF-8 text"), "{err}");
+}
+
+/// A folder can be opened, but nobody can read lines from it.
+#[test]
+fn an_input_that_cannot_be_read_is_said() {
+    let mut program = Command::new(env!("CARGO_BIN_EXE_beonux-inventory"));
+    let folder = std::fs::File::open(env!("CARGO_MANIFEST_DIR")).unwrap();
+    let output = program.args(["--file", SAMPLE]).stdin(folder).output().unwrap();
+    assert!(!output.status.success() && !output.stderr.is_empty());
 }
 
 #[test]
 fn help_and_version_need_no_list() {
     assert!(said(&call(&["--help"], b"", "")).1.contains("--language CODE"));
+    assert!(
+        said(&call(&["wifi", "--help"], b"", ""))
+            .1
+            .starts_with("Search everything")
+    );
+    assert!(
+        !said(&call(&["--file", SAMPLE, "--", "--help"], b"", ""))
+            .1
+            .contains("--language CODE")
+    );
     assert_eq!(
         said(&call(&["--version"], b"", "")).1,
         concat!("beonux-inventory ", env!("CARGO_PKG_VERSION"), "\n")
