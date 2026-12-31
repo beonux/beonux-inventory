@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: MIT OR Apache-2.0
-.PHONY: help check search library compare test answers speed bench coverage build install
+.PHONY: help check search library compare test answers speed bench fuzz coverage build install
 
 export PYTHONDONTWRITEBYTECODE := 1
 PREFIX ?= /usr/local
@@ -26,6 +26,7 @@ search: ## Ask every question, and a thousand random ones; every line of the sea
 
 library: ## The Rust library and its program: style, lint, text and tests
 	@cargo fmt --all --check
+	@cargo fmt --manifest-path fuzz/Cargo.toml -- --check
 	@cargo clippy --locked --all-targets -- -D warnings
 	@RUSTDOCFLAGS='-D warnings' cargo doc --locked --no-deps
 	@cargo test --locked
@@ -47,6 +48,12 @@ coverage: ## Every line, function and region of the library is reached by a test
 
 bench: ## Measure the library with ten times as many parts as Beonux has
 	@cargo bench --locked
+
+fuzz: ## Send made-up files and questions to the library. Needs cargo-fuzz and nightly Rust
+	@for target in read ask; do \
+		mkdir -p fuzz/found/$$target; \
+		cargo +nightly fuzz run $$target fuzz/found/$$target fuzz/corpus/$$target -- -max_total_time=60 -max_len=4000 || exit 1; \
+	done
 
 build: ## Build the program
 	@cargo build --release --locked

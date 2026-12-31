@@ -6,10 +6,11 @@ Nothing on this list reaches a reader, or a computer that runs Beonux. It helps 
 
 ## Packages
 
-The lock files hold 1 package, which checks our Python. The library has none. `dependency-baseline.json` keeps that number and `make check` holds it. It may only get smaller, and a new package needs the owner's yes by name.
+The lock files hold 11 packages: the library has none, the fuzzer 10, and one checks our Python. `dependency-baseline.json` keeps that number and `make check` holds it. It may only get smaller, and a new package needs the owner's yes by name.
 
 | Package | Where it is fixed | Why it is here |
 | --- | --- | --- |
+| `libfuzzer-sys` | `fuzz/Cargo.lock` | Sends made-up files and questions to the library. It brings the other nine, and none reaches the library or the program. |
 | `ruff` | `.github/ruff.txt` | Checks our Python code in CI. Approved by the owner on 28 December 2026. |
 
 ## Programs
@@ -30,4 +31,6 @@ Each one is fixed to a commit, and Dependabot proposes newer ones.
 | `github/codeql-action/analyze` | Ends the search for faults in the code and reports. |
 | `github/codeql-action/init` | Starts that search. |
 | `github/codeql-action/upload-sarif` | Shows the findings of Scorecard on GitHub. |
+| `google/clusterfuzzlite/actions/build_fuzzers` | Builds the fuzz targets in the image that `.clusterfuzzlite/Dockerfile` fixes by digest. |
+| `google/clusterfuzzlite/actions/run_fuzzers` | Runs them for each pull request and every night. |
 | `ossf/scorecard-action` | Measures how the repository is kept, from outside. |
