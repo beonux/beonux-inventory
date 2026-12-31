@@ -72,6 +72,8 @@ pub struct Part {
     pub needed_by: Vec<String>,
     /// Our programs that contain it.
     pub inside: Vec<String>,
+    /// The files with the texts of its licences, below `/usr/share/licenses`. None leads out of that folder.
+    pub texts: Vec<String>,
     /// The language that it is written in, if the build knows it.
     pub language: String,
 }
@@ -243,6 +245,14 @@ impl<'a> Fields<'a> {
         self.given(field).map(|_| self.texts(field)).unwrap_or_default()
     }
 
+    /// Files below a folder, in a list that may be missing. No name may lead out of the folder.
+    fn files(&self, field: &'static str) -> Vec<String> {
+        let files = self.perhaps_texts(field);
+        let is_below = |file: &String| file.split('/').all(|step| !matches!(step, "" | "." | ".."));
+        let are_below = files.iter().all(is_below);
+        self.or_wrong(field, are_below.then_some(files))
+    }
+
     /// A text in both languages.
     fn said(&self, field: &'static str) -> Said {
         self.given(field)
@@ -288,6 +298,7 @@ fn part(value: &Value) -> Result<Part, Fault> {
         ours: fields.yes("ours"),
         needed_by: fields.texts("needed_by"),
         inside: fields.perhaps_texts("inside"),
+        texts: fields.files("texts"),
         language: fields.perhaps("language"),
     };
     fields.or_wrong("kind", KINDS.iter().find(|kind| **kind == part.kind).copied());
@@ -331,6 +342,14 @@ mod tests {
     }
 
     #[test]
+    fn the_licence_files_of_a_part_are_read() {
+        let sample = Inventory::read(include_str!("../tests/inventory.json")).unwrap();
+        let part = sample.parts.iter().find(|part| part.id == "package/amd-ucode").unwrap();
+        assert_eq!(part.texts, ["amd-ucode/LICENSE.amd-ucode"]);
+        assert_eq!(with("", "").unwrap().parts[0].texts, [""; 0]);
+    }
+
+    #[test]
     fn a_part_with_a_hole_stops_the_work() {
         let wrong = [
             (r#""id": "package/a""#, r#""id": """#, "id"),
@@ -348,6 +367,22 @@ mod tests {
             (r#""needed_by": []"#, r#""needed_by": [1]"#, "needed_by"),
             (r#""needed_by": []"#, r#""needed_by": [], "inside": "b""#, "inside"),
             (r#""needed_by": []"#, r#""needed_by": [], "package": "a""#, "package"),
+            (
+                r#""needed_by": []"#,
+                r#""needed_by": [], "texts": ["bash/../../../etc/passwd"]"#,
+                "texts",
+            ),
+            (
+                r#""needed_by": []"#,
+                r#""needed_by": [], "texts": ["/etc/passwd"]"#,
+                "texts",
+            ),
+            (r#""needed_by": []"#, r#""needed_by": [], "texts": [""]"#, "texts"),
+            (
+                r#""needed_by": []"#,
+                r#""needed_by": [], "texts": "bash/LICENSE""#,
+                "texts",
+            ),
             (r#""needed_by": []"#, r#""needed_by": [], "package": 1"#, "package"),
             (r#""needed_by": []"#, r#""needed_by": [], "names": 1"#, "names"),
             (r#""needed_by": []"#, r#""needed_by": [], "why": 1"#, "why"),

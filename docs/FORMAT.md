@@ -35,7 +35,7 @@ Each part:
 | `inside` | Our programs that contain it. | no |
 | `language` | The language it is written in, where the build knows it. | no |
 | `size` | Bytes on the disk. | no |
-| `texts` | Its licence texts in the image. | no |
+| `texts` | Its licence texts in the image, as files below `/usr/share/licenses`. None may lead out of that folder. | no |
 
 ## The list for the website
 
