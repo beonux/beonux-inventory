@@ -17,7 +17,7 @@ You need Rust, Python 3.12 or newer, Node.js 22 or newer, Git and Make. `make he
 | `docs/RULES.md` | What the search does. The programs follow it. |
 | `docs/FORMAT.md` | The two files: what the system build writes, and what the website reads. |
 | `tests/questions.json` | Questions with the answers that every program must give. |
-| `tests/inventory.json` | 68 real parts for those questions. |
+| `tests/inventory.json` | 72 real parts for those questions. |
 | `src/` | The search in Rust, and the program `beonux-inventory`. `src/letters.rs` is written by `scripts/make_letters.py`. |
 | `fuzz/` | What must hold for any file and any question. `make library` tries the kept ones again. |
 | `web/` | The search in a browser, its words, and the program that makes its list. |
