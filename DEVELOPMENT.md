@@ -29,7 +29,7 @@ You need Rust, Python 3.12 or newer, Node.js 22 or newer, Git and Make. `make he
 
 The checks run on Ubuntu alone, because `beonux-inventory` is made for Beonux, which is a Linux system. The search of the websites is JavaScript, and CI runs it with Node.js. No check runs it in Firefox or Safari.
 
-`scripts/check_complexity.py` measures the Python code, and `scripts/check_rust_complexity.py` the Rust code. The JavaScript is not measured for complexity, because Node.js brings no program that reads its own language.
+`scripts/check_complexity.py` measures the Python code, and `scripts/check_rust_complexity.py` the Rust code. `scripts/check_js.py` holds the JavaScript to the same limits. It reads the language itself, because Node.js brings no program that does. Code that it cannot read is a fault.
 
 ## In a container
 

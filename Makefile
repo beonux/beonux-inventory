@@ -22,6 +22,7 @@ check: ## The pages, the links, the versions and what comes from others
 	@python3 -I scripts/check_snippets.py "beonux-inventory=cargo run -q --release -- --help"
 	@python3 -I scripts/check_spelling.py
 	@python3 -I scripts/check_complexity.py
+	@python3 -I scripts/check_js.py
 	@python3 -I scripts/check_versions.py
 	@python3 -I scripts/check_dependencies.py
 	@python3 scripts/check-diagrams.py
