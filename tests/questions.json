@@ -44,7 +44,7 @@
    "language": "en",
    "question": "photos",
    "answers": [
-    "package/beonux-inventory",
+    "package/beonux-wallpapers",
     "package/beonux-preview",
     "package/libheif",
     "picture/Balloon",
@@ -238,7 +238,7 @@
    "language": "en",
    "question": "wallpaper photo",
    "answers": [
-    "package/beonux-inventory",
+    "package/beonux-wallpapers",
     "package/beonux-preview",
     "package/libheif",
     "picture/Balloon",
@@ -308,7 +308,7 @@
    "language": "fr",
    "question": "fond d’écran",
    "answers": [
-    "package/beonux-inventory",
+    "package/beonux-wallpapers",
     "picture/Balloon",
     "picture/Boat",
     "picture/Golden light",

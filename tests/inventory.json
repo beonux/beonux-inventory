@@ -616,7 +616,7 @@
    }
   },
   {
-   "id": "package/beonux-inventory",
+   "id": "package/beonux-wallpapers",
    "name": "Beonux Wallpapers",
    "version": "0.0.1-1",
    "kind": "picture",
@@ -626,22 +626,22 @@
    },
    "licence": "CC0-1.0 AND (MIT OR Apache-2.0)",
    "licence_known": false,
-   "source": "https://github.com/beonux/beonux-inventory",
+   "source": "https://github.com/beonux/beonux-wallpapers",
    "maker": "beonux",
    "ours": true,
    "direct": true,
    "needed_by": [],
    "size": 33057978,
    "texts": [
-    "beonux-inventory/Apache-2.0.txt",
-    "beonux-inventory/CC0-1.0.txt",
-    "beonux-inventory/CREDITS.md",
-    "beonux-inventory/LICENSE",
-    "beonux-inventory/MIT.txt",
-    "beonux-inventory/wallpapers.toml",
+    "beonux-wallpapers/Apache-2.0.txt",
+    "beonux-wallpapers/CC0-1.0.txt",
+    "beonux-wallpapers/CREDITS.md",
+    "beonux-wallpapers/LICENSE",
+    "beonux-wallpapers/MIT.txt",
+    "beonux-wallpapers/wallpapers.toml",
     "spdx/Apache-2.0.txt"
    ],
-   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-inventory",
+   "package": "https://github.com/beonux/beonux-core/tree/main/packages/beonux-wallpapers",
    "why": {
     "en": "The desktop looks finished at the first start.",
     "fr": "Le bureau est beau dès le premier démarrage."
@@ -2016,7 +2016,7 @@
    },
    "licence": "CC0-1.0",
    "licence_known": true,
-   "source": "https://github.com/beonux/beonux-inventory",
+   "source": "https://github.com/beonux/beonux-wallpapers",
    "maker": "Sebastien Rousseau",
    "ours": false,
    "direct": true,
