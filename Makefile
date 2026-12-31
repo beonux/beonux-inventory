@@ -1,10 +1,13 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: MIT OR Apache-2.0
-.PHONY: help check search library compare test answers speed bench fuzz coverage build install
+.PHONY: help check search library compare test answers speed bench fuzz coverage build install verify-install complexity
 
 export PYTHONDONTWRITEBYTECODE := 1
 PREFIX ?= /usr/local
 DESTDIR ?=
+# A release names x86_64-unknown-linux-musl or its sister here, so that its program runs on every Linux.
+TARGET ?=
+PROGRAM = target/$(if $(TARGET),$(TARGET)/)release/beonux-inventory
 MEASURED = --experimental-test-coverage --test-coverage-include=web/search.js --test-coverage-lines=100 --test-coverage-branches=100
 
 help: ## List the tasks
@@ -38,7 +41,7 @@ library: ## The Rust library and its program: style, lint, text and tests
 compare: build ## Ask the website and the library ten thousand random questions
 	@node tests/compare.mjs
 
-test: check search library compare ## Everything CI runs except ruff
+test: check search library compare verify-install ## Everything CI runs except ruff
 	@python3 scripts/coverage.py
 
 answers: ## Print what the search finds, to be read before it goes into tests/questions.json
@@ -60,13 +63,28 @@ fuzz: ## Send made-up files and questions to the library. Needs cargo-fuzz and n
 	done
 
 build: ## Build the program
-	@cargo build --release --locked
+	@cargo build --release --locked $(if $(TARGET),--target $(TARGET))
 
-install: build ## Put the program and its page under PREFIX
-	@install -Dm0755 target/release/beonux-inventory "$(DESTDIR)$(PREFIX)/bin/beonux-inventory"
-	@install -Dm0644 man/beonux-inventory.1 "$(DESTDIR)$(PREFIX)/share/man/man1/beonux-inventory.1"
-	@install -Dm0644 -t "$(DESTDIR)$(PREFIX)/share/licenses/beonux-inventory" LICENSES/MIT.txt LICENSES/Apache-2.0.txt
+install: build ## Put the program, its manual page and what Tab offers under PREFIX
+	@install -d "$(DESTDIR)$(PREFIX)/bin" $(addprefix "$(DESTDIR)$(PREFIX)/share"/,man/man1 licenses/beonux-inventory \
+		bash-completion/completions fish/vendor_completions.d zsh/site-functions)
+	@install -m0755 $(PROGRAM) "$(DESTDIR)$(PREFIX)/bin/beonux-inventory"
+	@install -m0644 man/beonux-inventory.1 "$(DESTDIR)$(PREFIX)/share/man/man1/"
+	@install -m0644 LICENSES/MIT.txt LICENSES/Apache-2.0.txt "$(DESTDIR)$(PREFIX)/share/licenses/beonux-inventory/"
+	@install -m0644 completions/beonux-inventory.bash "$(DESTDIR)$(PREFIX)/share/bash-completion/completions/beonux-inventory"
+	@install -m0644 completions/beonux-inventory.fish "$(DESTDIR)$(PREFIX)/share/fish/vendor_completions.d/"
+	@install -m0644 completions/_beonux-inventory "$(DESTDIR)$(PREFIX)/share/zsh/site-functions/"
+
+verify-install: ## Install into an empty folder: the right files, and a manual page that fits the program
+	@python3 -I scripts/check_install.py
+
+complexity: ## No Rust function is too hard to read. Needs rust-code-analysis-cli 0.0.25
+	@python3 -I scripts/check_rust_complexity.py
 
 .PHONY: release
 release: ## Make every file of a release twice, and compare. It sends nothing
 	@python3 scripts/release.py try
+
+.PHONY: licences
+licences: ## Every file names its licence. Needs reuse
+	@reuse lint --quiet

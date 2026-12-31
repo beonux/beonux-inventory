@@ -1,7 +1,8 @@
 __pycache__/
 .DS_Store
 *.pkg.tar.zst
-pkg/
+pkg/arch/pkg/
+pkg/arch/src/
 target/
 fuzz/artifacts/
 fuzz/found/

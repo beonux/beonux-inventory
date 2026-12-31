@@ -11,5 +11,5 @@ export const make = (language, times = 1) => {
   const list = python(`${here}../web/parts_list.py`, `${here}inventory.json`, language);
   const parts = Array.from({ length: times }, () => list.parts).flat();
   const label = (field, value) => field === 'kind' ? words[language].kinds[value] : makers[value];
-  return { parts, ask: globalThis.beonuxSearch(parts, list.same, label) };
+  return { parts, same: list.same, ask: globalThis.beonuxSearch(parts, list.same, label) };
 };

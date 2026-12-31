@@ -3,6 +3,7 @@
 
     scripts/release.py files     write the files into dist/, or into the folder that DIST names
     scripts/release.py notes     print the text beside the files; with a file behind it, what GitHub says has changed
+    scripts/release.py sums      write the checksums again, after a file from another computer has come in
     scripts/release.py try       do both twice, and compare: the same commit has to give the same bytes
 
 `release.toml` names the project, what `make` is asked for, and the folder that this fills. The result is built from the
@@ -18,6 +19,7 @@ import gzip
 import hashlib
 import io
 import os
+import platform
 import subprocess
 import sys
 import tarfile
@@ -74,12 +76,22 @@ def files(dist: Path) -> None:
         made[f"{name}.cdx.json"] = said_by(sys.executable, "-I", *words, input=made[f"{name}.spdx.json"])
         said_by("make", "--no-print-directory", "-C", str(unpacked), *asked["make"], env=inside)
         if folder := asked.get("folder"):
-            made[f"{name}-{asked['holds']}.tar.gz"] = packed(unpacked / folder, f"{name}-{asked['holds']}", moment)
+            whole = f"{name}-{asked['holds'].format(system=platform.system().lower(), machine=platform.machine())}"
+            made[f"{whole}.tar.gz"] = packed(unpacked / folder, whole, moment)
+        if (recipe := unpacked / "pkg/arch/PKGBUILD").is_file():
+            right = f"sha256sums=('{hashlib.sha256(made[f'{name}.tar.gz']).hexdigest()}')"
+            made["PKGBUILD"] = recipe.read_text(encoding="utf-8").replace("sha256sums=('SKIP')", right).encode()
     dist.mkdir(parents=True, exist_ok=True)
     for file, content in made.items():
         (dist / file).write_bytes(content)
-    sums = "".join(f"{hashlib.sha256(content).hexdigest()}  {file}\n" for file, content in sorted(made.items()))
-    (dist / "SHA256SUMS").write_text(sums, encoding="utf-8")
+    sums(dist)
+
+
+def sums(dist: Path) -> None:
+    """Write the checksums of all that is in the folder."""
+    there = sorted(path for path in dist.iterdir() if path.name != "SHA256SUMS")
+    text = "".join(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n" for path in there)
+    (dist / "SHA256SUMS").write_text(text, encoding="utf-8")
 
 
 def notes(dist: Path, *changes: str) -> str:
@@ -97,9 +109,9 @@ def rehearse() -> str:
         for turn in turns:
             files(turn)
             texts.append(notes(turn))
-        sums = [(turn / "SHA256SUMS").read_text(encoding="utf-8").splitlines() for turn in turns]
+        lists = [(turn / "SHA256SUMS").read_text(encoding="utf-8").splitlines() for turn in turns]
         sizes = "\n".join(f"{path.stat().st_size / 1e6:8.2f} MB  {path.name}" for path in sorted(turns[0].iterdir()))
-    differ = sorted({line.split("  ")[1] for line in {*sums[0]} ^ {*sums[1]}})
+    differ = sorted({line.split("  ")[1] for line in {*lists[0]} ^ {*lists[1]}})
     if differ or texts[0] != texts[1]:
         raise SystemExit("release: not the same twice: " + ", ".join(differ or ["the notes"]))
     return f"{texts[0]}\n{sizes}\nrelease: made twice from the packed source, and the same."
@@ -108,8 +120,8 @@ def rehearse() -> str:
 def main(part: str = "try", *more: str) -> int:
     """Do one part."""
     dist = Path(os.environ.get("DIST", ROOT / "dist")).resolve()
-    if part == "files":
-        files(dist)
+    if part in ("files", "sums"):
+        {"files": files, "sums": sums}[part](dist)
         print((dist / "SHA256SUMS").read_text(encoding="utf-8"), end="")
     else:
         print({"notes": lambda: notes(dist, *more), "try": rehearse}[part]())

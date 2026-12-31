@@ -9,6 +9,8 @@ You need Rust, Python 3.12 or newer, Node.js 22 or newer, Git and Make. `make he
 - `make compare` asks both programs ten thousand random questions, and fails when one answer differs.
 - `make release` makes every file of a release twice, tests the packed source and compares.
 - `make coverage`, `make bench` and `make fuzz` are for the library.
+- `make verify-install` installs into an empty folder and looks at the result.
+- `make complexity` measures the Rust code. It needs `rust-code-analysis-cli`, and `make licences` needs `reuse`. CI runs both.
 - `make speed` measures the search with ten times as many parts as Beonux has.
 
 ## Where things are
@@ -27,7 +29,7 @@ You need Rust, Python 3.12 or newer, Node.js 22 or newer, Git and Make. `make he
 
 The checks run on Ubuntu alone, because `beonux-inventory` is made for Beonux, which is a Linux system. The search of the websites is JavaScript, and CI runs it with Node.js. No check runs it in Firefox or Safari.
 
-`scripts/check_complexity.py` measures the Python code. The JavaScript is not measured for complexity, because Node.js brings no program that reads its own language.
+`scripts/check_complexity.py` measures the Python code, and `scripts/check_rust_complexity.py` the Rust code. The JavaScript is not measured for complexity, because Node.js brings no program that reads its own language.
 
 ## In a container
 

@@ -73,6 +73,21 @@ class ReleaseTests(unittest.TestCase):
         self.commit()
         self.assertNotIn("site", self.run_part("files"))
 
+    def test_a_recipe_gets_the_checksum_of_the_source(self) -> None:
+        """The result can be named after the computer that made it, and a file from another one gets its checksum."""
+        (self.root / "pkg/arch").mkdir(parents=True)
+        (self.root / "pkg/arch/PKGBUILD").write_text("pkgver=0.0.1\nsha256sums=('SKIP')\n", encoding="utf-8")
+        text = SMALL["release.toml"].replace('"site"', '"{system}-{machine}"')
+        (self.root / "release.toml").write_text(text, encoding="utf-8")
+        self.commit()
+        with mock.patch.object(release.platform, "uname", lambda: mock.Mock(system="Linux", machine="s390x")):
+            lines = dict(reversed(line.split("  ")) for line in self.run_part("files").splitlines())
+        self.assertIn("kettle-0.0.1-linux-s390x.tar.gz", lines)
+        recipe = (self.root / "dist/PKGBUILD").read_text(encoding="utf-8")
+        self.assertEqual(recipe, f"pkgver=0.0.1\nsha256sums=('{lines['kettle-0.0.1.tar.gz']}')\n")
+        (self.root / "dist/other").write_text("x", encoding="utf-8")
+        self.assertIn("  other\n", self.run_part("sums"))
+
     def test_a_rehearsal_shows_the_notes_and_the_sizes(self) -> None:
         """It leaves nothing behind."""
         said = self.run_part()

@@ -1,0 +1,10 @@
+#compdef beonux-inventory
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: MIT OR Apache-2.0
+_arguments \
+    '--file[Read another list]:list:_files' \
+    '--language[The language of the answers]:language:(en fr)' \
+    '--most[The most parts to write]:number:' \
+    '--version[Write the version]' \
+    '--help[Write a short help]' \
+    '*:word:'

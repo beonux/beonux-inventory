@@ -52,3 +52,40 @@ jobs:
       - run: '"$RUNNER_TEMP/lint/bin/pip" install --quiet --require-hashes --no-deps --only-binary :all: -r .github/ruff.txt'
       - run: '"$RUNNER_TEMP/lint/bin/ruff" check .'
       - run: '"$RUNNER_TEMP/lint/bin/ruff" format --check .'
+
+  licences:
+    name: Every file names its licence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: pipx install reuse==6.3.0
+      - run: pipx inject reuse chardet==7.8.0
+      - run: make licences
+
+  complexity:
+    name: No Rust function is too hard to read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cargo install --locked rust-code-analysis-cli --version =0.0.25
+      - run: make complexity
+
+  package:
+    name: The package is built, installed and taken away
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/release.py files
+      - run: |
+          docker run --rm -v "$PWD/dist:/dist:ro" -v "$PWD/scripts:/scripts:ro" \
+            archlinux:base-devel@sha256:b24d40a3edadc14246e3a45f250e92e4f3b64a2ba56d0ba9af91e22e3f5f9dd8 \
+            /scripts/try_package.sh /dist beonux-inventory "$(python3 -I scripts/check_versions.py --print)" beonux-inventory

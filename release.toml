@@ -1,3 +1,5 @@
 # What scripts/release.py makes. The result comes from `make` in the packed source.
 name = "beonux-inventory"
-make = ["library"]
+make = ["library", "install", "PREFIX=/usr", "DESTDIR=stage"]
+folder = "stage"
+holds = "{system}-{machine}"

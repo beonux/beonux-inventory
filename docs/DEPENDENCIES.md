@@ -22,6 +22,9 @@ The lock files hold 11 packages: the library has none, the fuzzer 10, and one ch
 | `cargo-fuzz` | Runs the fuzz targets on a developer's computer. |
 | Python | Makes the list for the website and runs the checks. Only its standard library. |
 | Node.js | Runs the search for the website outside a browser, for the tests. Only its standard library. |
+| reuse, chardet | Check in CI that every file names its licence. Approved by the owner by name. |
+| Arch Linux | A container in CI, held by its checksum, builds and installs the package. Our other repositories use the same one. |
+| `rust-code-analysis-cli` | Measures in CI how hard a Rust function is to read, as in our other Rust repositories. |
 
 ## GitHub Actions
 

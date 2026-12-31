@@ -12,6 +12,10 @@
 
 ### Added
 
+- A manual, completions for bash, fish and zsh, and a package recipe that CI builds, installs and takes away in a clean Arch Linux.
+- The finished program in a release, for two kinds of processor, linked so that it runs on any Linux.
+- Hold every Rust function to the limits of the standard in CI, compare an installation with its documentation, and run the example of the README.
+- Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.
 - The format of the inventory, the rules of the search, and questions with the answers that every program must give.
 - The search for the website, with everyday words in English and French.
 - The same search as a Rust library without packages from elsewhere, and the program `beonux-inventory`, which answers questions as JSON.

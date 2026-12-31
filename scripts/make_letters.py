@@ -10,6 +10,7 @@ Rust's standard library cannot take a letter apart. The tables come from the Uni
 Python has, so an older Python with older data cannot check them, and says so.
 """
 
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -24,11 +25,13 @@ HEAD = """// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 #[cfg(test)]
 pub const UNICODE: &str = "{version}";
 
-/// Letters with an accent, and the plain letter below it.
+/// Letters with an accent, and the plain letter below it. A table is read in rows.
+#[rustfmt::skip]
 pub const PLAIN: [(char, u8); {letters}] = [
 {plain}];
 
 /// The first and the last of each run of marks. They belong to the letter before them.
+#[rustfmt::skip]
 pub const MARKS: [(char, char); {runs}] = [
 {marks}];
 """
@@ -61,6 +64,11 @@ def runs_of_marks() -> list[tuple[int, int]]:
     return runs
 
 
+def rows(pairs: list[str]) -> str:
+    """The pairs of a table, six in a row."""
+    return "".join(f"    {', '.join(pairs[at : at + 6])},\n" for at in range(0, len(pairs), 6))
+
+
 def rust() -> str:
     """The whole file."""
     letters, runs = plain_letters(), runs_of_marks()
@@ -68,14 +76,23 @@ def rust() -> str:
         version=unicodedata.unidata_version,
         letters=len(letters),
         runs=len(runs),
-        plain="".join(f"    ('\\u{{{number:x}}}', b'{letter}'),\n" for number, letter in letters),
-        marks="".join(f"    ('\\u{{{first:x}}}', '\\u{{{last:x}}}'),\n" for first, last in runs),
+        plain=rows([f"('\\u{{{number:x}}}', b'{letter}')" for number, letter in letters]),
+        marks=rows([f"('\\u{{{first:x}}}', '\\u{{{last:x}}}')" for first, last in runs]),
     )
+
+
+def older(version: str, text: str) -> bool:
+    """Whether the tables in this text come from newer Unicode data than this version."""
+    there = re.search(r'UNICODE: &str = "([0-9.]+)"', text)[1]
+    return [int(part) for part in version.split(".")] < [int(part) for part in there.split(".")]
 
 
 def main() -> int:
     """Write the file, or compare it."""
     if "--check" not in sys.argv:
+        if FILE.is_file() and older(unicodedata.unidata_version, FILE.read_text(encoding="utf-8")):
+            print("letters: this Python has older Unicode data than the file, so nothing was written")
+            return 1
         FILE.write_text(rust(), encoding="utf-8")
         return 0
     text = FILE.read_text(encoding="utf-8")

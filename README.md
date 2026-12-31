@@ -66,7 +66,7 @@ sudo make install
 
 ## Requirements
 
-The search runs in any current browser, or in Node.js 22 or newer. The library and the program need Rust 1.85 or newer. Making the list for the website needs Python 3.12 or newer. Neither needs a package from anyone else.
+The search runs in any current browser, or in Node.js 22 or newer. The library and the program need Rust 1.85 or newer. CI tests that version and the current one. A newer Rust is asked for only with a new version of ours, and the changelog says so. Making the list for the website needs Python 3.12 or newer. Neither needs a package from anyone else.
 
 ---
 
@@ -194,7 +194,7 @@ Start `beonux-inventory` once without a word. Write one question on each line of
 printf 'wifi\nfonts\n' | beonux-inventory --most 8
 ```
 
-The answer holds the question, how many parts were found, and the best of them. The language is that of the person, or the one given with `--language`. The list is `/usr/share/beonux/inventory.json`, or the one given with `--file`. `make install` puts the program, its manual page and the licences in place.
+The answer holds the question, how many parts were found, and the best of them. The language is that of the person, or the one given with `--language`. The list is `/usr/share/beonux/inventory.json`, or the one given with `--file`. `make install` puts the program, its manual page, the completions of three shells and the licences in place.
 
 ---
 
@@ -214,12 +214,15 @@ It holds no parts of its own beyond a small sample for the tests. It is written 
 
 The list comes from the system image or from a release, both of which are signed. A list in an unknown format, or with a part that lacks a licence, is refused.
 
+Two fuzz targets send made-up lists and questions to the library on each pull request, with ClusterFuzzLite. Whatever once went wrong is kept in `fuzz/corpus/`, and `make library` plays it again.
+
 Report a problem through the [security policy](SECURITY.md), not in a public issue.
 
 ---
 
 ## Documentation
 
+- [The manual](docs/USER-MANUAL.md)
 - [What the search does](docs/RULES.md)
 - [The two files](docs/FORMAT.md)
 - [How the pieces fit](docs/ARCHITECTURE.md)

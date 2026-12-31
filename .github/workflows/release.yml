@@ -53,22 +53,35 @@ jobs:
           test "$(gh api "$repository/code-scanning/alerts?state=open&tool_name=CodeQL" --jq length)" = 0
 
   files:
-    name: Files of the release
+    name: Files of the release (${{ matrix.machine }})
     needs: gate
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { machine: x86_64, runner: ubuntu-24.04 }
+          - { machine: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    env:
+      TARGET: ${{ matrix.machine }}-unknown-linux-musl
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - run: rustup target add "$TARGET"
       - name: Make everything twice from the packed source, and compare
         run: python3 scripts/release.py try
       - run: python3 scripts/release.py files
+      - name: The program needs nothing else on the computer
+        run: |
+          mkdir "$RUNNER_TEMP/program" && tar -C "$RUNNER_TEMP/program" --strip-components=1 -xf dist/*-linux-*.tar.gz
+          file "$RUNNER_TEMP/program/usr/bin/beonux-inventory" | grep -E 'static(ally|-pie) linked'
+          "$RUNNER_TEMP/program/usr/bin/beonux-inventory" --file tests/inventory.json wifi
       - name: What the page of the release will say
         run: python3 scripts/release.py notes >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: release
+          name: release-${{ matrix.machine }}
           path: dist/
           retention-days: 7
 
@@ -88,8 +101,19 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: release
-          path: dist/
+          pattern: release-*
+          path: parts/
+      - name: Both programs beside one source, which has to be the same from both computers
+        run: |
+          cp -r parts/release-x86_64 dist
+          for file in parts/release-aarch64/*; do
+            case ${file##*/} in
+            SHA256SUMS) ;;
+            *-linux-aarch64.tar.gz) cp "$file" dist/ ;;
+            *) cmp "$file" "dist/${file##*/}" ;;
+            esac
+          done
+          python3 scripts/release.py sums
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: dist/*

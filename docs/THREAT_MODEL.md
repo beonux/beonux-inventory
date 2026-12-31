@@ -12,7 +12,7 @@ The search reads a list and a question, and prints an answer. It opens no networ
 | A question takes very long | The speed is measured with ten times as many parts, and CI has a limit | `make speed`, `make bench` |
 | The program reads or writes memory that is not its own | Rust refuses to build unsafe code here | `Cargo.toml`, `unsafe_code = "forbid"` |
 | A tool of the build is replaced | Each action and each package is fixed to a commit or a checksum | `docs/DEPENDENCIES.md` |
-| Someone changes our work under our name | Every commit is signed, and the public keys are in the repository | [Check who signed it](VERIFYING.md) |
+| Someone changes our work under our name | The owner signs what enters a release branch, and the public keys are in the repository | [Check who signed it](VERIFYING.md) |
 | The files of a release are not those of the source | They are made twice and compared, and GitHub signs who built them | `scripts/release.py` |
 
 ## What this does not cover

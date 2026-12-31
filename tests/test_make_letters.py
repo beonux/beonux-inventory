@@ -46,6 +46,17 @@ class TestLetters(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("nobody compared", said)
 
+    def test_an_older_python_does_not_replace_newer_tables(self) -> None:
+        """On 31 December 2026 one did, and seventeen runs of marks were gone."""
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "letters.rs"
+            self.answer(file)
+            newer = file.read_text().replace(letters.unicodedata.unidata_version, "99.0.0")
+            file.write_text(newer)
+            code, said = self.answer(file)
+            self.assertEqual((code, file.read_text()), (1, newer))
+            self.assertIn("nothing was written", said)
+
     def test_the_file_of_the_library_is_not_changed_by_hand(self) -> None:
         """The program as the gate calls it."""
         with (

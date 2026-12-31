@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Maintainer: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+pkgname=beonux-inventory
+pkgver=0.0.1
+pkgrel=1
+pkgdesc='Search everything that Beonux is made of'
+arch=('x86_64' 'aarch64')
+url='https://github.com/beonux/beonux-inventory'
+license=('MIT OR Apache-2.0')
+depends=('glibc' 'libgcc')
+makedepends=('cargo')
+# Cargo strips the program.
+options=('!debug' '!lto')
+source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+# scripts/release.py writes the checksum of a release into its own copy of this file.
+sha256sums=('SKIP')
+
+export CARGO_NET_OFFLINE=true
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    make build
+}
+
+check() {
+    cd "$srcdir/$pkgname-$pkgver"
+    cargo test --frozen
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+    make install PREFIX=/usr DESTDIR="$pkgdir"
+}
