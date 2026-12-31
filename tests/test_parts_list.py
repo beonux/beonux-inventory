@@ -129,7 +129,7 @@ class Program(unittest.TestCase):
         ):
             runpy.run_path(str(SCRIPT), run_name="__main__")
         self.assertEqual(end.exception.code, 0)
-        self.assertEqual(len(json.loads(said.getvalue())["parts"]), 72)
+        self.assertEqual(len(json.loads(said.getvalue())["parts"]), 73)
 
 
 if __name__ == "__main__":
