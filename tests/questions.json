@@ -1,0 +1,344 @@
+{
+ "inventory": "inventory.json",
+ "questions": [
+  {
+   "language": "en",
+   "question": "wifi",
+   "answers": [
+    "package/iwd",
+    "package/linux-firmware-atheros",
+    "package/linux-firmware-intel",
+    "package/wireless-regdb",
+    "package/nftables",
+    "package/beonux-ai"
+   ],
+   "why": "The everyday word finds the program whose name says nothing."
+  },
+  {
+   "language": "en",
+   "question": "Wi-Fi",
+   "answers": [
+    "package/iwd",
+    "package/linux-firmware-atheros",
+    "package/linux-firmware-intel",
+    "package/wireless-regdb",
+    "package/nftables",
+    "package/beonux-ai"
+   ],
+   "why": "A hyphen and capitals change nothing."
+  },
+  {
+   "language": "en",
+   "question": "wi fi",
+   "answers": [
+    "package/iwd",
+    "package/linux-firmware-atheros",
+    "package/linux-firmware-intel",
+    "package/wireless-regdb",
+    "package/nftables",
+    "package/beonux-ai"
+   ],
+   "why": "Nor does a space."
+  },
+  {
+   "language": "en",
+   "question": "photos",
+   "answers": [
+    "package/beonux-inventory",
+    "package/beonux-preview",
+    "package/libheif",
+    "picture/Balloon",
+    "picture/Boat",
+    "picture/Golden light",
+    "picture/Jetty",
+    "picture/Peacock",
+    "picture/Peak",
+    "package/pipewire"
+   ],
+   "why": "One s at the end is ignored, and words that mean the same count."
+  },
+  {
+   "language": "en",
+   "question": "passwrod",
+   "answers": [
+    "package/cryptsetup",
+    "package/gnome-keyring",
+    "package/sudo-rs",
+    "package/fprintd"
+   ],
+   "why": "Two letters changed places."
+  },
+  {
+   "language": "en",
+   "question": "pasword",
+   "answers": [
+    "package/cryptsetup",
+    "package/gnome-keyring",
+    "package/sudo-rs",
+    "package/fprintd"
+   ],
+   "why": "A letter is missing."
+  },
+  {
+   "language": "en",
+   "question": "musique",
+   "answers": [
+    "package/beonux-music",
+    "package/pipewire",
+    "package/pipewire-alsa"
+   ],
+   "why": "A French word works on the English page."
+  },
+  {
+   "language": "en",
+   "question": "printer",
+   "answers": [
+    "package/cups",
+    "package/ipp-usb"
+   ],
+   "why": "A thing people own finds the software for it."
+  },
+  {
+   "language": "en",
+   "question": "fingerprint",
+   "answers": [
+    "package/fprintd",
+    "package/libfprint"
+   ],
+   "why": "Two parts work together; both are found."
+  },
+  {
+   "language": "en",
+   "question": "boutique",
+   "answers": [
+    "package/bazaar",
+    "package/flatpak",
+    "package/gnome-keyring"
+   ],
+   "why": "The words that mean the same cross the languages."
+  },
+  {
+   "language": "en",
+   "question": "AGPL",
+   "answers": [
+    "package/ghostscript",
+    "package/gsfonts"
+   ],
+   "why": "A licence is found by its name."
+  },
+  {
+   "language": "en",
+   "question": "MIT rust",
+   "answers": [
+    "package/beonux-music",
+    "package/beonux-ctl",
+    "package/beonux-install",
+    "package/mise",
+    "package/beonux-system-settings",
+    "package/beonux-terminal",
+    "package/beonux-system-tools",
+    "package/beonux-video",
+    "package/fd",
+    "package/ripgrep",
+    "package/sudo-rs",
+    "package/uutils-coreutils",
+    "library/async-trait/0.1.80",
+    "library/itoa/1.0.11",
+    "library/poppler-rs/0.26.0",
+    "library/poppler-sys-rs/0.26.0-alpha.0",
+    "library/serde/1.0.198",
+    "library/serde_core/1.0.230"
+   ],
+   "why": "Every word must fit: the licence and the language."
+  },
+  {
+   "language": "en",
+   "question": "david tolnay",
+   "answers": [
+    "library/async-trait/0.1.80",
+    "library/itoa/1.0.11",
+    "library/serde/1.0.198",
+    "library/serde_core/1.0.230"
+   ],
+   "why": "An author is found."
+  },
+  {
+   "language": "en",
+   "question": "gitlab.gnome.org",
+   "answers": [
+    "package/gnome-keyring",
+    "library/poppler-rs/0.26.0",
+    "library/poppler-sys-rs/0.26.0-alpha.0"
+   ],
+   "why": "The place of the original project is found."
+  },
+  {
+   "language": "en",
+   "question": "serde",
+   "answers": [
+    "library/serde/1.0.198",
+    "library/serde_core/1.0.230"
+   ],
+   "why": "The exact name comes before names that begin with it."
+  },
+  {
+   "language": "en",
+   "question": "pre",
+   "answers": [
+    "package/beonux-preview",
+    "package/beonux-system-settings",
+    "library/poppler-rs/0.26.0",
+    "library/poppler-sys-rs/0.26.0-alpha.0",
+    "package/libheif",
+    "package/poppler-glib"
+   ],
+   "why": "A beginning is enough."
+  },
+  {
+   "language": "en",
+   "question": "libheif photo",
+   "answers": [
+    "package/libheif"
+   ],
+   "why": "Two words that both fit leave one part."
+  },
+  {
+   "language": "en",
+   "question": "preview",
+   "answers": [
+    "package/beonux-preview",
+    "library/poppler-rs/0.26.0",
+    "library/poppler-sys-rs/0.26.0-alpha.0",
+    "package/libheif",
+    "package/poppler-glib"
+   ],
+   "why": "The app comes first, then what is inside it and what it needs."
+  },
+  {
+   "language": "en",
+   "question": "ls",
+   "answers": [
+    "package/uutils-coreutils"
+   ],
+   "why": "A word of two letters is not repaired and not cut."
+  },
+  {
+   "language": "en",
+   "question": "glass",
+   "answers": [],
+   "why": "A word that ends in ss keeps both."
+  },
+  {
+   "language": "en",
+   "question": "xyzzyq",
+   "answers": [],
+   "why": "Nothing fits, and nothing is invented."
+  },
+  {
+   "language": "en",
+   "question": "wallpaper photo",
+   "answers": [
+    "package/beonux-inventory",
+    "package/beonux-preview",
+    "package/libheif",
+    "picture/Balloon",
+    "picture/Boat",
+    "picture/Golden light",
+    "picture/Jetty",
+    "picture/Peacock",
+    "picture/Peak",
+    "package/pipewire"
+   ],
+   "why": "Two words that mean nearly the same do not shut each other out."
+  },
+  {
+   "language": "fr",
+   "question": "aperçu",
+   "answers": [
+    "package/beonux-preview",
+    "library/poppler-rs/0.26.0",
+    "library/poppler-sys-rs/0.26.0-alpha.0",
+    "package/libheif",
+    "package/poppler-glib"
+   ],
+   "why": "The French name, with its accent."
+  },
+  {
+   "language": "fr",
+   "question": "apercu",
+   "answers": [
+    "package/beonux-preview",
+    "library/poppler-rs/0.26.0",
+    "library/poppler-sys-rs/0.26.0-alpha.0",
+    "package/libheif",
+    "package/poppler-glib"
+   ],
+   "why": "The same without the accent."
+  },
+  {
+   "language": "fr",
+   "question": "imprimante",
+   "answers": [
+    "package/cups",
+    "package/ipp-usb"
+   ],
+   "why": "A French everyday word."
+  },
+  {
+   "language": "fr",
+   "question": "empreinte",
+   "answers": [
+    "package/fprintd",
+    "package/libfprint"
+   ],
+   "why": "Another one."
+  },
+  {
+   "language": "fr",
+   "question": "mot de passe",
+   "answers": [
+    "package/gnome-keyring",
+    "package/sudo-rs",
+    "package/fprintd",
+    "package/openssh"
+   ],
+   "why": "Every word must fit, the small ones too."
+  },
+  {
+   "language": "fr",
+   "question": "fond d’écran",
+   "answers": [
+    "package/beonux-inventory",
+    "picture/Balloon",
+    "picture/Boat",
+    "picture/Golden light",
+    "picture/Jetty",
+    "picture/Peacock",
+    "picture/Peak"
+   ],
+   "why": "The apostrophe divides words."
+  },
+  {
+   "language": "fr",
+   "question": "noyau",
+   "answers": [
+    "package/linux-cachyos",
+    "package/amd-ucode",
+    "package/iwd",
+    "package/linux-firmware-atheros",
+    "package/linux-firmware-intel",
+    "package/wireless-regdb"
+   ],
+   "why": "The kernel."
+  },
+  {
+   "language": "fr",
+   "question": "firefox",
+   "answers": [
+    "package/ca-certificates-mozilla",
+    "package/nss"
+   ],
+   "why": "The word is known nowhere, so the most similar one is taken: mozilla’s certificates name it in their address."
+  }
+ ]
+}
