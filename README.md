@@ -222,7 +222,11 @@ Report a problem through the [security policy](SECURITY.md), not in a public iss
 
 - [What the search does](docs/RULES.md)
 - [The two files](docs/FORMAT.md)
+- [How the pieces fit](docs/ARCHITECTURE.md)
 - [Decisions](docs/adr/README.md)
+- [What a release has](docs/PACKAGING.md)
+- [What could go wrong](docs/THREAT_MODEL.md)
+- [When something needs doing](docs/RUNBOOK.md)
 - [What comes from other people](docs/DEPENDENCIES.md)
 - [Check who signed it](docs/VERIFYING.md)
 

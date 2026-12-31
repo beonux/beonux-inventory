@@ -5,3 +5,4 @@ pkg/
 target/
 fuzz/artifacts/
 fuzz/found/
+dist/

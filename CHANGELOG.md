@@ -4,6 +4,12 @@
 
 ## [0.0.1] - not released
 
+### Highlights
+
+* **Find any part of Beonux**: type a word of everyday life, a licence or an author. A slip in a word does no harm.
+* **The same answers everywhere**: the website and the program follow one set of rules, and ten thousand random questions compare them.
+* **No package from elsewhere**: the search has no network code, and the library needs nothing but Rust.
+
 ### Added
 
 - The format of the inventory, the rules of the search, and questions with the answers that every program must give.

@@ -15,6 +15,9 @@ check: ## The pages, the links, the versions and what comes from others
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
 	@python3 -I scripts/check_links.py
+	@python3 -I scripts/check_form.py
+	@python3 -I scripts/check_spelling.py
+	@python3 -I scripts/check_complexity.py
 	@python3 -I scripts/check_versions.py
 	@python3 -I scripts/check_dependencies.py
 	@python3 scripts/check-diagrams.py
@@ -62,3 +65,7 @@ install: build ## Put the program and its page under PREFIX
 	@install -Dm0755 target/release/beonux-inventory "$(DESTDIR)$(PREFIX)/bin/beonux-inventory"
 	@install -Dm0644 man/beonux-inventory.1 "$(DESTDIR)$(PREFIX)/share/man/man1/beonux-inventory.1"
 	@install -Dm0644 -t "$(DESTDIR)$(PREFIX)/share/licenses/beonux-inventory" LICENSES/MIT.txt LICENSES/Apache-2.0.txt
+
+.PHONY: release
+release: ## Make every file of a release twice, and compare. It sends nothing
+	@python3 scripts/release.py try

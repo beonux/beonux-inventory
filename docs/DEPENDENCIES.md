@@ -29,10 +29,17 @@ Each one is fixed to a commit, and Dependabot proposes newer ones.
 
 | Action | Why it is here |
 | --- | --- |
+| `actions/attest-build-provenance` | Signs who built the files of a release. |
 | `actions/checkout` | Brings the code of the commit into the job. |
+| `actions/download-artifact` | Hands the files of a release to the next job. |
+| `actions/upload-artifact` | Keeps the files of a rehearsal for a week. |
 | `github/codeql-action/analyze` | Ends the search for faults in the code and reports. |
 | `github/codeql-action/init` | Starts that search. |
 | `github/codeql-action/upload-sarif` | Shows the findings of Scorecard on GitHub. |
 | `google/clusterfuzzlite/actions/build_fuzzers` | Builds the fuzz targets in the image that `.clusterfuzzlite/Dockerfile` fixes by digest. |
 | `google/clusterfuzzlite/actions/run_fuzzers` | Runs them for each pull request and every night. |
 | `ossf/scorecard-action` | Measures how the repository is kept, from outside. |
+
+## For the container only
+
+`.devcontainer/` starts from the official image `ubuntu:26.04`, held by its checksum. The owner approved it on 30 December 2026. It adds `build-essential`, `ca-certificates`, `git`, `make`, `nodejs`, `python3`, `rustup` from Ubuntu. Nothing of it is in a release.

@@ -7,6 +7,7 @@ You need Rust, Python 3.12 or newer, Node.js 22 or newer, Git and Make. `make he
 - `make test` runs what CI runs, except the Python style check. For that one, run `ruff check .` and `ruff format --check .`.
 - `make answers` prints what the search finds for every question. Read it before an answer goes into `tests/questions.json`.
 - `make compare` asks both programs ten thousand random questions, and fails when one answer differs.
+- `make release` makes every file of a release twice, tests the packed source and compares.
 - `make coverage`, `make bench` and `make fuzz` are for the library.
 - `make speed` measures the search with ten times as many parts as Beonux has.
 
@@ -21,3 +22,7 @@ You need Rust, Python 3.12 or newer, Node.js 22 or newer, Git and Make. `make he
 | `src/` | The search in Rust, and the program `beonux-inventory`. `src/letters.rs` is written by `scripts/make_letters.py`. |
 | `fuzz/` | What must hold for any file and any question. `make library` tries the kept ones again. |
 | `web/` | The search in a browser, its words, and the program that makes its list. |
+
+## In a container
+
+An editor that knows dev containers opens this repository with everything that `make test release` needs. The image is Ubuntu 26.04, held by its checksum, and CI builds and uses it.
