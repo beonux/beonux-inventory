@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://github.com/beonux/beonux-inventory/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-inventory/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
   <a href="https://github.com/beonux/beonux-inventory"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
-  <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-guide-3E429A?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-guide-393D8F?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-inventory"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-inventory?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg?style=for-the-badge" alt="License: MIT or Apache-2.0" height="28" /></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/JavaScript-93450a.svg?style=for-the-badge&amp;logo=javascript" alt="JavaScript" height="28" /></a>
