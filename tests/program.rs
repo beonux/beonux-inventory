@@ -91,6 +91,8 @@ fn help_and_version_need_no_list() {
     );
 }
 
+/// Only Linux has `/dev/full`, which refuses every byte.
+#[cfg(target_os = "linux")]
 #[test]
 fn a_full_disk_is_said() {
     for words in [&["--file", SAMPLE][..], &["--file", SAMPLE, "bash"]] {

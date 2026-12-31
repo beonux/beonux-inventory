@@ -2,7 +2,7 @@
    It has no page, no network and no memory: it gets the parts and gives back an order. The Rust library does the same. */
 (root => {
   'use strict';
-  const fold = words => words.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/wi[ -]fi/g, 'wifi');
+  const fold = words => words.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/(?<![a-z0-9+])wi[ -]fi(?![a-z0-9+])/g, 'wifi');
   const single = word => word.length > 3 ? word.replace(/(?<!s)s$/, '') : word;
   const split = words => (fold(words).match(/[a-z0-9+]+/g) || []).map(single);
   const pairs = word => new Set([...word].map((letter, at) => letter + (word[at + 1] || ' ')));

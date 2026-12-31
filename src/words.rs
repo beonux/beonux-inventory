@@ -7,14 +7,24 @@ use crate::letters::{MARKS, PLAIN};
 /// Small letters without accents, with one `s` at the end of a longer word left out.
 pub fn split(text: &str) -> Vec<String> {
     let plain = fold(text);
-    let runs = plain.split(|letter: char| !(letter.is_ascii_alphanumeric() || letter == '+'));
-    runs.filter(|word| !word.is_empty())
-        .map(|word| single(word).to_owned())
-        .collect()
+    let divides = |letter: char| !(letter.is_ascii_alphanumeric() || letter == '+');
+    let mut words = Vec::new();
+    // Whether the run before was `wi` with a blank or a hyphen, so that `fi` belongs to it.
+    let mut begun = false;
+    for run in plain.split_inclusive(divides) {
+        let word = run.trim_end_matches(divides);
+        if begun && word == "fi" {
+            words.pop();
+            words.push("wifi".to_owned());
+        } else if !word.is_empty() {
+            words.push(single(word).to_owned());
+        }
+        begun = matches!(run, "wi " | "wi-");
+    }
+    words
 }
 
-/// A text in small letters without accents. A sign that no word can have becomes a line break, but for the
-/// blank and the hyphen in `wi fi` and `wi-fi`.
+/// A text in small letters without accents. A sign that no word can have divides words.
 fn fold(text: &str) -> String {
     let mut plain = String::with_capacity(text.len());
     for sign in text.chars() {
@@ -27,7 +37,7 @@ fn fold(text: &str) -> String {
                 .for_each(|sign| plain.push(sign));
         }
     }
-    plain.replace("wi fi", "wifi").replace("wi-fi", "wifi")
+    plain
 }
 
 /// Nothing for a mark, which belongs to the letter before it.
@@ -86,8 +96,10 @@ mod tests {
         assert_eq!(split("Écran, É\u{0301}CRAN ecran’s"), ["ecran", "ecran", "ecran", "s"]);
         assert_eq!(split("İ \u{212a} ß 音 a\u{0940}b"), ["i", "k", "ab"]);
         assert_eq!(
-            split("wi-fi Wi Fi wi  fi kiwi fish c++"),
-            ["wifi", "wifi", "wi", "fi", "kiwifish", "c++"]
+            split("wi-fi Wi Fi wi  fi wi wi fi kiwi fish wi fish c++"),
+            [
+                "wifi", "wifi", "wi", "fi", "wi", "wifi", "kiwi", "fish", "wi", "fish", "c++"
+            ]
         );
         assert_eq!(split("’ - …"), [""; 0]);
     }

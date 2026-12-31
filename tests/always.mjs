@@ -31,5 +31,11 @@ test('the best answer comes first and none comes twice', () => questions.forEach
 test('a question without words finds every part in its order', () => ['', ' ', '’ - …'].forEach(question =>
   assert.deepEqual(ask(question).map(([at]) => at), parts.map((_, at) => at))));
 
+test('only Wi-Fi itself becomes one word', () => {
+  const none = { kind: '', words: '', what: '', licence: '', language: '', maker: '', source: '', author: '', why: '', needed_by: [], inside: [] };
+  const search = globalThis.beonuxSearch([{ ...none, name: 'kiwi fish' }, { ...none, name: 'wi-fi' }], {}, (_, value) => value);
+  assert.deepEqual(['fish', 'kiwi', 'wifi', 'wi fi'].map(question => search(question).map(([at]) => at)), [[0], [0], [1], [1]]);
+});
+
 test('every part is found by its own name', () => parts.forEach((part, at) =>
   assert.ok(ask(part.name).some(([place]) => place === at), part.name)));

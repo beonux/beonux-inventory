@@ -18,6 +18,8 @@ The lock files hold 11 packages: the library has none, the fuzzer 10, and one ch
 | Program | Why it is here |
 | --- | --- |
 | Rust | Builds the library and the program. Only its standard library. |
+| `cargo-llvm-cov` | Shows in CI that every line of the library is reached by a test, as in our other Rust repositories. |
+| `cargo-fuzz` | Runs the fuzz targets on a developer's computer. |
 | Python | Makes the list for the website and runs the checks. Only its standard library. |
 | Node.js | Runs the search for the website outside a browser, for the tests. Only its standard library. |
 

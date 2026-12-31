@@ -22,7 +22,7 @@ for (const language of ['en', 'fr']) {
   const known = parts.flatMap(part => `${part.name} ${part.words} ${part.what} ${part.licence} ${part.why}`.split(/\s+/)).filter(Boolean);
   const word = () => {
     const one = known[random(known.length)];
-    return [one, some(one), mistyped(one), Array.from({ length: random(9) }, () => signs[random(signs.length)]).join('')][random(4)];
+    return random(9) ? [one, some(one), mistyped(one), Array.from({ length: random(9) }, () => signs[random(signs.length)]).join('')][random(4)] : ['wi', 'fi', 'wi-fi', 'kiwi', 'fish'][random(5)];
   };
   const questions = Array.from({ length: 5000 }, () => Array.from({ length: 1 + random(4) }, word).join([' ', '-', ' '][random(3)]));
   const program = `${here}../target/release/beonux-inventory`;
