@@ -23,6 +23,12 @@ You need Rust, Python 3.12 or newer, Node.js 22 or newer, Git and Make. `make he
 | `fuzz/` | What must hold for any file and any question. `make library` tries the kept ones again. |
 | `web/` | The search in a browser, its words, and the program that makes its list. |
 
+## What the checks cover
+
+The checks run on Ubuntu alone, because `beonux-inventory` is made for Beonux, which is a Linux system. The search of the websites is JavaScript, and CI runs it with Node.js. No check runs it in Firefox or Safari.
+
+`scripts/check_complexity.py` measures the Python code. The JavaScript is not measured for complexity, because Node.js brings no program that reads its own language.
+
 ## In a container
 
 An editor that knows dev containers opens this repository with everything that `make test release` needs. The image is Ubuntu 26.04, held by its checksum, and CI builds and uses it.
