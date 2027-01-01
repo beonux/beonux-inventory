@@ -141,8 +141,8 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | :--- | :--- |
 | beonux-inventory | Finds them |
 | [beonux-core](https://github.com/beonux/beonux-core) | Writes the list while it builds the system |
-| [beonux-settings](https://github.com/beonux/beonux-settings) | Will show them under About, without the internet |
-| [beonux.github.io](https://github.com/beonux/beonux.github.io) | Will show them on the website |
+| [beonux-settings](https://github.com/beonux/beonux-settings) | Shows them under About, without the internet |
+| [beonux.github.io](https://github.com/beonux/beonux.github.io) | Shows them on the page What Beonux is made of |
 
 ---
 

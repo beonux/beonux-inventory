@@ -2,7 +2,7 @@
 
 # Changelog
 
-## [0.0.1] - not released
+## [0.0.1] - Unreleased
 
 ### Highlights
 
@@ -12,6 +12,7 @@
 
 ### Added
 
+- Refuse a release whose tag is on a commit that is not on `main`.
 - Refuse to release a version whose heading still says that it is not released.
 - Refuse a form for reports that GitHub cannot read. The one for faults was such a form.
 - Scan the Rust code with CodeQL, and stop CI at a crate with a known fault.
