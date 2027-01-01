@@ -66,7 +66,23 @@ class ProgramTests(unittest.TestCase):
     def test_a_right_installation_ends_like_the_worst_question_to_its_program(self):
         """The page and the completions are both asked."""
         with mock.patch.object(subprocess, "run", side_effect=[ended(), ended(code=1), ended()]):
-            self.assertEqual(self.answer(install, differences=lambda *_: []), 1)
+            self.assertEqual(self.answer(install, differences=lambda *_: [], left_over=lambda *_: []), 1)
+
+    def test_a_file_that_stays_after_the_removal_stops_the_check(self):
+        """Its name is said."""
+        with mock.patch.object(subprocess, "run", return_value=ended()):
+            self.assertEqual(self.answer(install, differences=lambda *_: [], left_over=lambda *_: ["make uninstall left: /a"]), 1)
+        self.assertIn("make uninstall left: /a", self.said.getvalue())
+
+    def test_a_removal_that_does_nothing_or_too_much_is_named(self):
+        """Our file has to go, and the one beside it has to stay."""
+        ours = self.folder / "usr/bin/beonux-inventory"
+        ours.parent.mkdir(parents=True)
+        ours.touch()
+        with mock.patch.object(subprocess, "run", return_value=ended()):
+            self.assertEqual(install.left_over(self.folder), ["make uninstall left: /usr/bin/beonux-inventory"])
+        with mock.patch.object(subprocess, "run", side_effect=lambda *_, **__: [path.unlink() for path in ours.parent.iterdir()]):
+            self.assertEqual(install.left_over(self.folder), ["make uninstall took a file that is not ours"])
 
     def test_a_page_that_lacks_an_option_is_named(self):
         """So is one that has an option too many, and a layout that groff dislikes."""

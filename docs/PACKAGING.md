@@ -45,9 +45,9 @@ The program reads `/usr/share/beonux/inventory.json`, which the image of Beonux 
 | `/usr/share/licenses/beonux-inventory/MIT.txt` | One licence |
 | `/usr/share/licenses/beonux-inventory/Apache-2.0.txt` | The other one |
 
-`make verify-install` installs into an empty folder and compares it with this table. It also compares the manual page and the completions with the help of the program.
+`make verify-install` installs into an empty folder, compares it with this table, and takes it out again. It also compares the manual page and the completions with the help of the program.
 
-There is no target that removes an installation from `make install`. Use a package if you want to take it away again, or delete the seven files above.
+`make uninstall` takes these seven files out again, each by its name, and leaves every other file. Give it the same `PREFIX` and `DESTDIR` as `make install`.
 
 ## On Arch Linux
 

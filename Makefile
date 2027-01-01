@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: MIT OR Apache-2.0
-.PHONY: help check search library compare test answers speed bench fuzz coverage build install verify-install complexity
+.PHONY: help check search library compare test answers speed bench fuzz coverage build install uninstall verify-install complexity
 
 export PYTHONDONTWRITEBYTECODE := 1
 PREFIX ?= /usr/local
@@ -76,7 +76,13 @@ install: build ## Put the program, its manual page and what Tab offers under PRE
 	@install -m0644 completions/beonux-inventory.fish "$(DESTDIR)$(PREFIX)/share/fish/vendor_completions.d/"
 	@install -m0644 completions/_beonux-inventory "$(DESTDIR)$(PREFIX)/share/zsh/site-functions/"
 
-verify-install: ## Install into an empty folder: the right files, and a manual page that fits the program
+uninstall: ## Take out again what make install put under PREFIX, each file by its name
+	@rm -f -- "$(DESTDIR)$(PREFIX)/bin/beonux-inventory" $(addprefix "$(DESTDIR)$(PREFIX)/share"/,man/man1/beonux-inventory.1 \
+		licenses/beonux-inventory/MIT.txt licenses/beonux-inventory/Apache-2.0.txt bash-completion/completions/beonux-inventory \
+		fish/vendor_completions.d/beonux-inventory.fish zsh/site-functions/_beonux-inventory)
+	@rmdir -- "$(DESTDIR)$(PREFIX)/share/licenses/beonux-inventory" 2>/dev/null || :
+
+verify-install: ## Install into an empty folder and take it out again: the right files, and nothing left
 	@python3 -I scripts/check_install.py
 
 complexity: ## No Rust function is too hard to read. Needs rust-code-analysis-cli 0.0.25

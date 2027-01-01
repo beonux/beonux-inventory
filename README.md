@@ -62,6 +62,8 @@ make build
 sudo make install
 ```
 
+`sudo make uninstall` takes it all out again.
+
 ---
 
 ## Requirements

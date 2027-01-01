@@ -12,6 +12,7 @@
 
 ### Added
 
+- `make uninstall`, which takes out what `make install` put in, and nothing else.
 - Refuse a release whose tag is on a commit that is not on `main`.
 - Refuse to release a version whose heading still says that it is not released.
 - Refuse a form for reports that GitHub cannot read. The one for faults was such a form.
